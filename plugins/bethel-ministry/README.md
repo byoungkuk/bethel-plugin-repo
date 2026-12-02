@@ -4,7 +4,11 @@
 맥북·맥미니 등 여러 기기에서 동일한 스킬 환경을 쓰기 위해 하나로 묶은 플러그인.
 
 ## 설치
-`bethel-ministry.plugin` 파일을 Cowork 대화창에 올리고 설치 버튼을 누른다.
+- Claude Code(맥북·맥미니 터미널): `claude plugin marketplace add byoungkuk/bethel-plugin-repo` → `claude plugin install bethel-ministry@bethel-ministry-marketplace`.
+  새 버전을 올린 뒤에는 `claude plugin marketplace update bethel-ministry-marketplace` → `claude plugin update bethel-ministry@bethel-ministry-marketplace`.
+- 클라우드 세션(claude.ai/code): 기본 환경 설정 스크립트가 세션 시작 때마다 위 명령을 자동 실행한다.
+- Cowork: `bethel-ministry.plugin` 파일을 대화창에 올리고 설치 버튼을 누른다.
+- 스킬 수정은 이 저장소에서만 한다. 한 기기의 설치본을 직접 고치면 그 기기만 갈라진다.
 
 ## 구성
 
@@ -14,6 +18,16 @@ sermon-lectionary(허브) ↔ sermon-critic, buttrick-homiletic(방법론 진단
 **보조** — bible-study-worksheet(성경공부 교안), hwpx(bmf-sermon-table의 HWPX 템플릿 분석 의존성)
 
 ## 변경 이력
+
+### 1.8.5 (2026-12-02)
+- 1.7.0에서 `writer-voice`를 제거하면서 남은 참조를 정리했다. `sermon-lectionary`의
+  "Voice 정본 연동" 절은 `writer-voice`를 "같은 플러그인 안"의 필수 참조로 적고 있었다.
+  이를 선택 참조로 바꿨다. `voice-profile.md`가 실제로 있을 때만 읽고, 없으면 스킬 안의
+  요약 불릿만으로 진행하며, 산출물 말미에 실행 모드를 한 줄로 밝힌다.
+- 10단계 제목의 Voice 1차 필터는 5문항을 스킬 안 목록만으로도 쓸 수 있게 고쳤다.
+- `sermon-critic`의 Voice 정본 참조 절과 description에 `writer-voice`·`edit-writing-room`이
+  플러그인 밖 스킬임을 밝혔다. 배점과 Gate 구조는 바꾸지 않았다.
+- README 설치 절에 Claude Code 마켓플레이스 설치·업데이트 명령과 클라우드 세션 자동 설치를 적었다.
 
 ### 1.8.1 (2026-08-31)
 - 설교 파이프라인 스킬의 "판단 루프" 절이 참조하던 목사님 작업 성향 문서 경로를
